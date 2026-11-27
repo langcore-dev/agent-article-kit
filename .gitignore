@@ -6,3 +6,4 @@ articles/*.md
 articles/.work/
 articles/exports/
 .article-kit/profile.md
+__pycache__/

@@ -175,12 +175,15 @@ Codex には SessionStart フックがないため、最初に `npm install` を
 
 ### yomiyasu の更新
 
-`.claude/skills/yomiyasu/` は [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) の `skills/yomiyasu/` をそのままコピーしたものです（v2.3.0 を同梱）。最新版にするには次を実行します。
+`.claude/skills/yomiyasu/` は [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) の `skills/yomiyasu/` をそのままコピーしたものです（v3.4.1 を同梱）。最新版にするには次を実行します。Codex 用の `.codex-plugin/plugin.json` は upstream にないので、退避して戻します。
 
 ```bash
+cp .claude/skills/yomiyasu/.codex-plugin/plugin.json /tmp/yomiyasu-plugin.json
 rm -rf /tmp/yomiyasu .claude/skills/yomiyasu
 git clone --depth 1 https://github.com/nanaism/yomiyasu /tmp/yomiyasu
 cp -R /tmp/yomiyasu/skills/yomiyasu .claude/skills/yomiyasu
+mkdir -p .claude/skills/yomiyasu/.codex-plugin
+cp /tmp/yomiyasu-plugin.json .claude/skills/yomiyasu/.codex-plugin/plugin.json
 ```
 
 スキルを入れられない環境（ChatGPT のカスタム指示、Microsoft 365 Copilot など）では、短縮版の [yomiyasu-mini](https://github.com/nanaism/yomiyasu-mini)（SKILL.md 18,000字以下）や [yomiyasu-pocket](https://github.com/nanaism/yomiyasu-pocket)（指示欄に貼る400〜500字）を使えます。
